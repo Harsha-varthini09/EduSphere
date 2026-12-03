@@ -1,0 +1,1 @@
+{"name":"edusphere-web","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"vite","build":"tsc --noEmit && vite build","preview":"vite preview"},"dependencies":{"angular":"1.8.3","angular-route":"1.8.3"},"devDependencies":{"@types/angular":"^1.8.9","@types/angular-route":"^1.7.6","typescript":"~5.8.3","vite":"^6.3.5"}}
