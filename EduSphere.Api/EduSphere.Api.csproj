@@ -14,4 +14,34 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
   </ItemGroup>
 
+	<Target Name="BuildAngularFrontend"
+        BeforeTargets="BeforeBuild"
+        Condition="'$(DesignTimeBuild)' != 'true'">
+
+		<Message Text="Building EduSphere frontend..."
+				 Importance="high" />
+
+		<Exec WorkingDirectory="$(MSBuildProjectDirectory)\..\EduSphere.Web"
+			  Command="npm.cmd install"
+			  Condition="!Exists('$(MSBuildProjectDirectory)\..\EduSphere.Web\node_modules')" />
+
+		<Exec WorkingDirectory="$(MSBuildProjectDirectory)\..\EduSphere.Web"
+			  Command="npm.cmd run build" />
+
+		<ItemGroup>
+			<FrontendFiles Include="$(MSBuildProjectDirectory)\..\EduSphere.Web\dist\**\*" />
+		</ItemGroup>
+
+		<MakeDir Directories="$(MSBuildProjectDirectory)\wwwroot" />
+
+		<Copy SourceFiles="@(FrontendFiles)"
+			  DestinationFiles="@(FrontendFiles->'$(MSBuildProjectDirectory)\wwwroot\%(RecursiveDir)%(Filename)%(Extension)')"
+			  SkipUnchangedFiles="true" />
+
+		<Message Text="EduSphere frontend copied successfully."
+				 Importance="high" />
+
+	</Target>
+	
 </Project>
+git status
